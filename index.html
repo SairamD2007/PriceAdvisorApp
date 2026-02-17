@@ -88,6 +88,15 @@
 
         .store-logo { height: 50px; object-fit: contain; margin-bottom: 10px; }
 
+        /* New Style for the Product Label inside the card */
+        .product-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #444;
+            margin: 10px 0;
+            text-transform: capitalize;
+        }
+
         .price-input-area {
             margin: 15px 0;
             padding: 10px;
@@ -180,9 +189,11 @@
             card.className = 'card';
             card.id = `card-${index}`;
             
+            // I added a div with class "product-label" below to show the search item
             card.innerHTML = `
                 <div class="badge" id="badge-${index}">★ CHEAPEST</div>
                 <img src="${store.logo}" class="store-logo" alt="${store.name}">
+                <div class="product-label">${query}</div>
                 <a href="${store.url(query)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="buy-btn ${store.class}">View Store</a>
                 
                 <div class="price-input-area">
@@ -232,5 +243,4 @@
    <center><p style="color: white;"> © All copyrights reserved 2026<br>Built By Sairam D</p></center>
 </footer>
 </body>
-
 </html>
