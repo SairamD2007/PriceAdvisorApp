@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Advisor App-compare Price</title>
+    <link rel="icon" href="Gemini_Generated_Image_1x6xqv1x6xqv1x6x.png">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --amazon-orange: #ff9900;
+            --flipkart-blue: #2874f0;
+            --zepto-purple: #3e007d;
+            --blinkit-yellow: #f7cb05;
+            --bigbasket-green: #689f38;
+            --winner-gold: #fff9c4;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; padding-bottom: 50px; }
+
+        header {
+            background-color: grey;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height:30px;
+        }
+
+        .search-section { 
+            text-align: center; 
+            padding: 40px 20px; 
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        input[type="text"] { 
+            flex: 1;
+            padding: 14px 20px; 
+            border: 2px solid #ddd; 
+            border-radius: 30px; 
+            outline: none;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-compare { background: var(--primary-green); color: white; }
+        .btn-analyze { background: #007bff; color: white; margin-top: 10px; display: none; }
+
+        .results-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 20px; 
+            padding: 20px 5%;
+        }
+
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+            text-align: center;
+            transition: transform 0.3s, border 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .card.best-deal {
+            border-color: #ffd700;
+            background-color: var(--winner-gold);
+            transform: scale(1.05);
+        }
+
+        .store-logo { height: 50px; object-fit: contain; margin-bottom: 10px; }
+
+        .price-input-area {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .price-input-area label { display: block; font-size: 0.8rem; color: #666; margin-bottom: 5px; }
+
+        .price-field {
+            width: 80%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .buy-btn { 
+            display: block;
+            padding: 10px; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-amazon { background: var(--amazon-orange); color: #232f3e; }
+        .btn-flipkart { background: var(--flipkart-blue); }
+        .btn-zepto { background: var(--zepto-purple); }
+        .btn-blinkit { background: var(--blinkit-yellow); color: black; }
+        .btn-bigbasket { background: var(--bigbasket-green); color: white; }
+
+        .badge {
+            display: none;
+            background: #d4af37;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a style="text-decoration: none;color: white" href="index.html"><h2>PRICE ADVISOR</h2></a>
+    </header>
+    <div class="search-section">
+        <h2>Compare Prices From Different Stores</h2>
+        <div class="search-box">
+            <input type="text" id="userQuery" placeholder="Search product (eg:Maggi,Iphone,Milk,Electronics)">
+            <button class="action-btn btn-compare" onclick="searchAll()">Search</button>
+        </div>
+        <br>
+        <div id="analysis-box">
+            <h2 style="margin-top:-15px;">Enter Prices & Find Best Deal</h2>
+            <p>Enter prices that you look on different websites for your product and then let the Advisor suggest you</p>
+            <button class="action-btn btn-analyze" id="analyzeBtn" onclick="analyzePrices()">Analyze Best Price</button>
+           <b><p id="status-msg">Search for a product to start.</p></b>
+           <p>Mail us at <span><b><a style="text-decoration: none;color: red;" href="mailto:sairam2992007@gmail.com?subject=Saying%20hello">sairam2992007@gmail.com</a></b></span></p>
+        </div>
+    </div>
+
+    <div class="results-grid" id="results"></div>
+
+<script>
+    const storeConfig = [
+        { name: 'Amazon', class: 'btn-amazon', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg', url: (q) => `https://www.amazon.in/s?k=${encodeURIComponent(q)}` },
+        { name: 'Flipkart', class: 'btn-flipkart', logo: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/flipkart-icon.png', url: (q) => `https://www.flipkart.com/search?q=${encodeURIComponent(q)}` },
+        { name: 'Zepto', class: 'btn-zepto', logo: 'https://upload.wikimedia.org/wikipedia/en/7/7d/Logo_of_Zepto.png', url: (q) => `https://www.zeptonow.com/search?q=${encodeURIComponent(q)}` },
+        { name: 'Blinkit', class: 'btn-blinkit', logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Blinkit-yellow-rounded.svg', url: (q) => `https://blinkit.com/s/?q=${encodeURIComponent(q)}` },
+        { name: 'BigBasket', class: 'btn-bigbasket', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/BigBasket_Logo.png', url: (q) => `https://www.bigbasket.com/ps/?q=${encodeURIComponent(q)}` }
+    ];
+
+    function searchAll() {
+        const query = document.getElementById('userQuery').value.trim();
+        const resultsDiv = document.getElementById('results');
+        if (!query) return alert("Please type a product!");
+
+        resultsDiv.innerHTML = "";
+        document.getElementById('analyzeBtn').style.display = "inline-block";
+        document.getElementById('status-msg').innerText = "Click 'View Store', check the price, then type it below.";
+
+        storeConfig.forEach((store, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = `card-${index}`;
+            
+            card.innerHTML = `
+                <div class="badge" id="badge-${index}">★ CHEAPEST</div>
+                <img src="${store.logo}" class="store-logo" alt="${store.name}">
+                <a href="${store.url(query)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="buy-btn ${store.class}">View Store</a>
+                
+                <div class="price-input-area">
+                    <label>Enter Price (₹)</label>
+                    <input type="number" class="price-field" id="price-${index}" placeholder="0.00">
+                </div>
+            `;
+            resultsDiv.appendChild(card);
+        });
+    }
+
+    function analyzePrices() {
+        let minPrice = Infinity;
+        let bestIndex = -1;
+        const inputs = document.querySelectorAll('.price-field');
+        
+        // Reset styles
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('best-deal'));
+        document.querySelectorAll('.badge').forEach(b => b.style.display = 'none');
+
+        inputs.forEach((input, index) => {
+            const val = parseFloat(input.value);
+            if (!isNaN(val) && val > 0) {
+                if (val < minPrice) {
+                    minPrice = val;
+                    bestIndex = index;
+                }
+            }
+        });
+
+        if (bestIndex !== -1) {
+            const winnerCard = document.getElementById(`card-${bestIndex}`);
+            winnerCard.classList.add('best-deal');
+            document.getElementById(`badge-${bestIndex}`).style.display = 'inline-block';
+            document.getElementById('status-msg').innerText = `Analysis complete! The best deal is at ${storeConfig[bestIndex].name}.`;
+        } else {
+            alert("Please enter at least one price to compare!");
+        }
+    }
+    document.getElementById('userQuery').addEventListener('keypress', (e) => {
+
+        if (e.key === 'Enter') searchAll();
+
+    });
+</script>
+<footer style="background-color: grey;margin-top:230px;height:55px;">
+   <center><p style="color: white;"> © All copyrights reserved 2026<br>Built By Sairam D</p></center>
+</footer>
+</body>
+</html>
