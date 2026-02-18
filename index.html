@@ -14,33 +14,60 @@
             --blinkit-yellow: #f7cb05;
             --bigbasket-green: black;
             --winner-gold: #fff9c4;
+            /* New Theme Colors */
+            --bg-deep: beige; 
+            --header-footer:#E7CD78 ;
+            --accent-border: black;
         }
 
-        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; padding-bottom: 50px; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--bg-deep); /* Updated Background */
+            margin: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #f8fafc;
+        }
 
         header {
-            background-color: grey;
+            background-color: var(--header-footer); /* Updated Header */
             color: white;
             padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height:30px;
+            height: 50px;
+            border-bottom: 1px solid var(--accent-border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky; /* Follows scroll */
+            top: 0;
+            z-index: 10000;
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
         }
 
         .search-section { 
             text-align: center; 
             padding: 40px 20px; 
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            background: white; /* Kept white for contrast against dark bg */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            color: #1e293b;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 20px auto;
         }
 
         .search-box {
             display: flex;
-            justify-content: center;
             gap: 10px;
-            max-width: 600px;
-            margin: 20px auto;
         }
 
         input[type="text"] { 
@@ -49,6 +76,35 @@
             border: 2px solid #ddd; 
             border-radius: 30px; 
             outline: none;
+            font-size: 1rem;
+        }
+
+        #suggestions-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            list-style: none;
+            padding: 10px 0;
+            margin: 5px 0 0 0;
+            text-align: left;
+            display: none;
+        }
+
+        #suggestions-list li {
+            padding: 10px 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        #suggestions-list li:hover {
+            background-color: #f1f1f1;
         }
 
         .action-btn {
@@ -62,109 +118,133 @@
 
         .btn-compare { background: var(--primary-green); color: white; }
         .btn-analyze { background: #007bff; color: white; margin-top: 10px; display: none; }
+        .btn-add-list { background: #6f42c1; color: white; width: 100%; margin-top: 5px; }
+
+        .content-wrapper { flex: 1; }
 
         .results-grid { 
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
             gap: 20px; 
-            padding: 20px 5%;
+            padding: 40px 5%;
         }
 
         .card { 
-            background: white; 
-            padding: 20px; 
-            border-radius: 15px; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
-            text-align: center;
-            transition: transform 0.3s, border 0.3s;
-            border: 3px solid transparent;
+            background: white; padding: 20px; border-radius: 15px; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); text-align: center;
+            transition: transform 0.3s, border 0.3s; border: 3px solid transparent;
+            color: #1e293b;
         }
 
-        .card.best-deal {
-            border-color: #ffd700;
-            background-color: var(--winner-gold);
-            transform: scale(1.05);
-        }
+        .card.best-deal { border-color: #ffd700; background-color: var(--winner-gold); transform: scale(1.05); }
 
-        .store-logo { height: 50px; object-fit: contain; margin-bottom: 10px; }
+        .image-container { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 10px; }
+        .store-logo { height: 40px; object-fit: contain; }
 
-        /* New Style for the Product Label inside the card */
-        .product-label {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #444;
-            margin: 10px 0;
-            text-transform: capitalize;
-        }
-
-        .price-input-area {
-            margin: 15px 0;
-            padding: 10px;
-            background: #f8f9fa;
+        .searched-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
             border-radius: 8px;
+            background: #fff;
+            padding: 5px;
+            border: 1px solid #eee;
         }
 
+        .product-label { font-size: 1.1rem; font-weight: 600; color: #444; margin: 10px 0; text-transform: capitalize; }
+
+        .price-input-area { margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 8px; }
         .price-input-area label { display: block; font-size: 0.8rem; color: #666; margin-bottom: 5px; }
 
-        .price-field {
-            width: 80%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            text-align: center;
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
+        .price-field { width: 80%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; text-align: center; font-size: 1.1rem; font-weight: bold; }
 
-        .buy-btn { 
-            display: block;
-            padding: 10px; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
+        .buy-btn { display: block; padding: 10px; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; margin-bottom: 10px; }
         .btn-amazon { background: var(--amazon-orange); color: #232f3e; }
         .btn-flipkart { background: var(--flipkart-blue); }
         .btn-zepto { background: var(--zepto-purple); }
         .btn-blinkit { background: var(--blinkit-yellow); color: black; }
         .btn-bigbasket { background: var(--bigbasket-green); color: white; }
 
-        .badge {
-            display: none;
-            background: #d4af37;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
+        .shopping-list-section { 
+            padding: 20px 5%; 
+            background: #fff; 
+            margin: 20px 5%; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); 
+            color: #1e293b;
         }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; color: #333; }
+        .total-row { font-weight: bold; font-size: 1.2rem; background: #eee; }
+
+        footer { 
+            background-color: var(--header-footer); /* Updated Footer */
+            padding: 20px 0; 
+            width: 100%; 
+            border-top: 1px solid var(--accent-border);
+            margin-top: 40px;
+        }
+
+        .badge { display: none; background: #d4af37; color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
+<div class="content-wrapper">
     <header>
         <a style="text-decoration: none;color: white" href="index.html"><h2>PRICE ADVISOR</h2></a>
+        <h3><a style="text-decoration: none;color: white;" href="https://wa.me/9945359710?text=hello">Message us on WhatsApp</a></h3>
     </header>
     <div class="search-section">
         <h2>Compare Prices From Different Stores</h2>
-        <div class="search-box">
-            <input type="text" id="userQuery" placeholder="Search product (eg:Maggi,Iphone,Milk,Electronics)">
-            <button class="action-btn btn-compare" onclick="searchAll()">Search</button>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="userQuery" placeholder="Search products..." autocomplete="off">
+                <button class="action-btn btn-compare" onclick="searchAll()">Search</button>
+            </div>
+            <ul id="suggestions-list"></ul>
         </div>
+
         <br>
         <div id="analysis-box">
             <h2 style="margin-top:-15px;">Enter Prices & Find Best Deal</h2>
-            <p>Enter prices that you look on different websites for your product and then let the Advisor suggest you</p>
+            <p>Search for a product, check prices, and enter the price below to compare.</p>
             <button class="action-btn btn-analyze" id="analyzeBtn" onclick="analyzePrices()">Analyze Best Price</button>
-           <b><p id="status-msg">Search for a product to start.</p></b>
-           <p>Mail us at <span><b><a style="text-decoration: none;color: red;" href="mailto:sairam2992007@gmail.com?subject=hello%20Sai%20mail%20from%20Priceadvisorapp">sairam2992007@gmail.com</a></b></span></p>
+            <b><p id="status-msg">Search for a product to start.</p></b>
+            <p>Mail us at : <span><b><a style="text-decoration: none;color: red;" href="mailto:sairam2992007@gmail.com?subject=hello%20Sai%20mail%20from%20Priceadvisorapp">sairam2992007@gmail.com</a></b></span></p>
         </div>
     </div>
 
     <div class="results-grid" id="results"></div>
+
+    <div class="shopping-list-section" id="listSection" style="display:none;">
+        <h3>Your Shopping List (Cheapest Items at the End)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Store</th>
+                    <th>Price (₹)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="listBody"></tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="2">Total Estimated Cost:</td>
+                    <td id="grandTotal">₹0.00</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<footer>
+   <center><b><p style="color: white; margin: 0;"> © All copyrights reserved 2026<br>Built By Sairam D</p></b></center>
+</footer>
 
 <script>
     const storeConfig = [
@@ -175,73 +255,170 @@
         { name: 'BigBasket', class: 'btn-bigbasket', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/BigBasket_Logo.png', url: (q) => `https://www.bigbasket.com/ps/?q=${encodeURIComponent(q)}` }
     ];
 
-    function searchAll() {
-        const query = document.getElementById('userQuery').value.trim();
+    let shoppingList = [];
+    const input = document.getElementById('userQuery');
+    const suggestionsList = document.getElementById('suggestions-list');
+
+    input.addEventListener('input', () => {
+        const query = input.value;
+        if (query.length < 2) {
+            suggestionsList.style.display = 'none';
+            return;
+        }
+        const script = document.createElement('script');
+        script.src = `https://suggestqueries.google.com/complete/search?client=firefox&q=${encodeURIComponent(query)}&callback=handleSuggestions`;
+        document.body.appendChild(script);
+        document.body.removeChild(script);
+    });
+
+    window.handleSuggestions = function(data) {
+        const suggestions = data[1].slice(0, 5);
+        if (suggestions.length > 0) {
+            suggestionsList.innerHTML = suggestions.map(s => `<li>${s}</li>`).join('');
+            suggestionsList.style.display = 'block';
+        } else {
+            suggestionsList.style.display = 'none';
+        }
+    };
+
+    suggestionsList.addEventListener('click', (e) => {
+        if (e.target.tagName === 'LI') {
+            input.value = e.target.innerText;
+            suggestionsList.style.display = 'none';
+            searchAll();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container')) {
+            suggestionsList.style.display = 'none';
+        }
+    });
+
+    async function getWikimediaImage(query) {
+        try {
+            const endpoint = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&titles=${encodeURIComponent(query)}&pithumbsize=200&redirects=1`;
+            const response = await fetch(endpoint);
+            const data = await response.json();
+            const pages = data.query.pages;
+            const pageId = Object.keys(pages)[0];
+            if (pageId !== "-1" && pages[pageId].thumbnail) return pages[pageId].thumbnail.source;
+            return "https://cdn-icons-png.flaticon.com/512/3081/3081840.png";
+        } catch (error) {
+            return "https://cdn-icons-png.flaticon.com/512/3081/3081840.png";
+        }
+    }
+
+    async function searchAll() {
+        const query = input.value.trim();
         const resultsDiv = document.getElementById('results');
         if (!query) return alert("Please type a product!");
 
+        suggestionsList.style.display = 'none';
         resultsDiv.innerHTML = "";
         document.getElementById('analyzeBtn').style.display = "inline-block";
-        document.getElementById('status-msg').innerText = "Click 'View Store', check the price, then type it below.";
+        document.getElementById('status-msg').innerText = "Visit stores, check prices, and type them below.";
+
+        const productImageUrl = await getWikimediaImage(query);
 
         storeConfig.forEach((store, index) => {
             const card = document.createElement('div');
             card.className = 'card';
             card.id = `card-${index}`;
-            
-            // I added a div with class "product-label" below to show the search item
             card.innerHTML = `
                 <div class="badge" id="badge-${index}">★ CHEAPEST</div>
-                <img src="${store.logo}" class="store-logo" alt="${store.name}">
+                <div class="image-container">
+                    <img src="${productImageUrl}" class="searched-item-img" alt="${query}">
+                    <img src="${store.logo}" class="store-logo" alt="${store.name}">
+                </div>
                 <div class="product-label">${query}</div>
-                <a href="${store.url(query)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="buy-btn ${store.class}">View Store</a>
-                
+                <a href="${store.url(query)}" target="_blank" rel="noopener noreferrer" class="buy-btn ${store.class}">View Store</a>
                 <div class="price-input-area">
                     <label>Enter Price (₹)</label>
                     <input type="number" class="price-field" id="price-${index}" placeholder="0.00">
                 </div>
+                <button class="action-btn btn-add-list" onclick="addToList('${query}', ${index})">Add to Shopping List</button>
             `;
             resultsDiv.appendChild(card);
         });
+    }
+
+    function addToList(productName, storeIndex) {
+        const priceInput = document.getElementById(`price-${storeIndex}`);
+        const price = parseFloat(priceInput.value);
+
+        if (isNaN(price) || price <= 0) {
+            alert("Please enter a valid price before adding to list!");
+            return;
+        }
+
+        shoppingList.push({
+            name: productName,
+            store: storeConfig[storeIndex].name,
+            price: price
+        });
+
+        updateListDisplay();
+    }
+
+    function updateListDisplay() {
+        const listSection = document.getElementById('listSection');
+        const listBody = document.getElementById('listBody');
+        const grandTotalEl = document.getElementById('grandTotal');
+
+        if (shoppingList.length > 0) listSection.style.display = 'block';
+
+        shoppingList.sort((a, b) => b.price - a.price);
+
+        listBody.innerHTML = "";
+        let total = 0;
+
+        shoppingList.forEach((item, index) => {
+            total += item.price;
+            listBody.innerHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.store}</td>
+                    <td>₹${item.price.toFixed(2)}</td>
+                    <td><button style="color:red; cursor:pointer; border:none; background:none;" onclick="removeFromList(${index})">Remove</button></td>
+                </tr>
+            `;
+        });
+
+        grandTotalEl.innerText = `₹${total.toFixed(2)}`;
+    }
+
+    function removeFromList(index) {
+        shoppingList.splice(index, 1);
+        updateListDisplay();
+        if (shoppingList.length === 0) document.getElementById('listSection').style.display = 'none';
     }
 
     function analyzePrices() {
         let minPrice = Infinity;
         let bestIndex = -1;
         const inputs = document.querySelectorAll('.price-field');
-        
-        // Reset styles
         document.querySelectorAll('.card').forEach(c => c.classList.remove('best-deal'));
         document.querySelectorAll('.badge').forEach(b => b.style.display = 'none');
 
         inputs.forEach((input, index) => {
             const val = parseFloat(input.value);
-            if (!isNaN(val) && val > 0) {
-                if (val < minPrice) {
-                    minPrice = val;
-                    bestIndex = index;
-                }
+            if (!isNaN(val) && val > 0 && val < minPrice) {
+                minPrice = val;
+                bestIndex = index;
             }
         });
 
         if (bestIndex !== -1) {
-            const winnerCard = document.getElementById(`card-${bestIndex}`);
-            winnerCard.classList.add('best-deal');
+            document.getElementById(`card-${bestIndex}`).classList.add('best-deal');
             document.getElementById(`badge-${bestIndex}`).style.display = 'inline-block';
-            document.getElementById('status-msg').innerText = `Analysis complete! The best deal is at ${storeConfig[bestIndex].name}.`;
+            document.getElementById('status-msg').innerText = `Success! The best price is at ${storeConfig[bestIndex].name}.`;
         } else {
-            alert("Please enter at least one price to compare!");
+            alert("Please enter at least one price!");
         }
     }
-    document.getElementById('userQuery').addEventListener('keypress', (e) => {
-
-        if (e.key === 'Enter') searchAll();
-
-    });
+    
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchAll(); });
 </script>
-<footer style="background-color: grey;margin-top:240px;height:55px;">
-   <center><p style="color: white;"> © All copyrights reserved 2026<br>Built By Sairam D</p></center>
-</footer>
 </body>
 </html>
-
